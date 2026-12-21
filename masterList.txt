@@ -1,0 +1,60 @@
+Orbital Percision Strike
+Orbital Gatling Barrage
+Orbital Gas Strike
+Orbital 120mm HE Barrage
+Orbital Airburst Strike
+Orbital Smoke Strike
+Orbital EMS Strike
+Orbital 380mm HE Barrage
+Orbital Walking Barrage
+Orbital Laser
+Orbital Napalm Barrage
+Orbital Railcannon Strike
+Eagle Strafing Run
+Eagle Airstrike
+Eagle Cluster Bomb
+Eagle Smoke Strike
+Eagle Gas Airstrike
+Eagle 110mm Rocket Pods
+Eagle 500kg Bomb
+MG-43 Machine Gun
+EAT-17 Expendable Anti-Tank
+M-105 Stalwart
+LAS-98 Laser Cannon
+APW-1 Anti-Materiel Rifle
+GR-8 Grenade Launcher
+FLAM-40 Flamethrower
+MG-206 Heavy Machine Gun
+AC-8 Autocannon
+ARC-3 Arc Thrower
+LAS-99 Quasar Cannon
+RL-77 Airburst Rocket Launcher
+MLS-4X Commando
+FAF-14 Spear
+RS-422 Railgun
+StA-X3 W.A.S.P. Launcher
+B-1 Supply Pack
+LIFT-850 Jump Pack
+SH-20 Ballistic Shield Pack
+AX/AR-23 Guard Dog
+AX/LAS-5 Rover
+SH-32 Shield Generator Pack
+EXO-49 Emancipator Exosuit
+EXO-45 Patriot Exosuit
+M-103 Supply FRV
+M-102 Gunner FRV
+TD-220 Bastion MK XVI
+A/MG-43 Machine Gun Sentry
+A/G-16 Gatling Sentry
+A/AC-8 Autocannon Sentry
+A/M-12 Mortar Sentry
+A/MLS-4X Rocket Sentry
+A/ARC-3 Tesla Tower
+A/M-23 EMS Mortar Sentry
+MD-6 Anti-Personnel Minefield
+MD-14 Incendiary Mines
+MD-17 Anti-Tank Mines
+FX-12 Shield Generator Relay
+E/MG-101 HMG Emplacement
+E/GL-21 Grenadier Battlement
+MD-8 Gas Mines
