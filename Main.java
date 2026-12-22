@@ -15,22 +15,44 @@ public class Main {
         // Read the CSV and manufacture the objects
         masterList = readMaster(f, masterList);
 
-        String programMode = IO.readln("Select mode: Random, ");
+        boolean responseBad = true;
+        while(responseBad) {
+            // Select between the random data and the real data
+            String programMode = IO.readln("Select mode: Random, or Player Submitted:\n");
+            String algorithmSetting = IO.readln("0 for independent loadouts, 1 for dependent:\n");
 
-        switch (programMode) {
-            case "Random" -> {
-                // Make and randomize some "player" priority lists, to use as input data
-                int[][] prioLists = randomizePrioLists(LIST_LENGTH);
-                int[] chosen = new int[16];
-                System.arraycopy(prioLists[0], 0, chosen, 0, 4);
-                System.arraycopy(prioLists[1], 0, chosen, 4, 4);
-                System.arraycopy(prioLists[2], 0, chosen, 8, 4);
-                System.arraycopy(prioLists[3], 0, chosen, 12, 4);
-                printLoadout(masterList, chosen);
-            }
-            case "" -> {
-            }
-            default -> {
+            switch (programMode) {
+                case "Random" -> {
+                    responseBad = false;
+                    // Make and randomize some "player" priority lists, to use as input data
+                    int[][] prioLists = randomizePrioLists(LIST_LENGTH);
+                    int[] chosen = new int[16];
+
+                    // Run algo
+
+                    // Currently just choosing the top choices for each to print
+                    System.arraycopy(prioLists[0], 0, chosen, 0, 4);
+                    System.arraycopy(prioLists[1], 0, chosen, 4, 4);
+                    System.arraycopy(prioLists[2], 0, chosen, 8, 4);
+                    System.arraycopy(prioLists[3], 0, chosen, 12, 4);
+
+                    // Print results
+                    printLoadout(masterList, chosen);
+                }
+                case "Player Submitted" -> {
+                    responseBad = false;
+                    int[] chosen = new int[16];
+                    // Read in player lists
+
+                    // Run algo
+
+                    // Print results
+                    printLoadout(masterList, chosen);
+                }
+                default -> {
+                    System.out.println("Spell correctly.");
+
+                }
             }
         }
 
@@ -66,11 +88,7 @@ public class Main {
     Quick method to get a set of four random order int arrays of the specified length
     */
     private static int[][] randomizePrioLists(int length) {
-        int[] prioList1 = getRandomArray(length);
-        int[] prioList2 = getRandomArray(length);
-        int[] prioList3 = getRandomArray(length);
-        int[] prioList4 = getRandomArray(length);
-        int[][] result =  {prioList1, prioList2, prioList3, prioList4};
+        int[][] result =  {getRandomArray(length), getRandomArray(length), getRandomArray(length), getRandomArray(length)};
         return result;
     }
 
