@@ -30,4 +30,9 @@ public class Stratagem {
         this.isMovement = boolList[5];
         this.isTeamSupport = boolList[6];
     }
+
+    @Override
+    public String toString() {
+        return name + "\n" + color + "\n" + isCC + "\n" + isAT + "\n" + isAOE + "\n" + isBackpack + "\n" + isSupportWeapon + "\n" + isMovement + "\n" + isTeamSupport;
+    }
 }

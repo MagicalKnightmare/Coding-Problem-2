@@ -4,7 +4,7 @@ import java.util.Random;
 import java.util.Scanner;
 public class Main {
     // Length of the lists I'm working with
-    private static final int LIST_LENGTH = 91;
+    private static final int LIST_LENGTH = 92;
     public static void main(String[] args) {
         // Set up a file for input, current test 
         File f = new File("masterList.csv");
@@ -22,6 +22,15 @@ public class Main {
         int[] prioList3 = prioLists[2];
         int[] prioList4 = prioLists[3];
 
+        System.out.println(masterList[prioList1[0]]);
+        System.out.println(masterList[prioList1[1]]);
+        System.out.println(masterList[prioList2[0]]);
+        System.out.println(masterList[prioList2[1]]);
+        System.out.println(masterList[prioList3[0]]);
+        System.out.println(masterList[prioList3[1]]);
+        System.out.println(masterList[prioList4[0]]);
+        System.out.println(masterList[prioList4[1]]);
+
     }
 
     /*
@@ -30,13 +39,13 @@ public class Main {
     private static Stratagem[] readMaster(File f, Stratagem[] arr) {
         // Read in a line at a time, until EOF, scanner auto-closes
         try (Scanner scanIn = new Scanner(f)) {
-            int i = 0;
+            int i = -1;
             // Split the CSV on commas
             String regex = "[,]";
             while(scanIn.hasNextLine()) {
                 String next = scanIn.nextLine();
                 // Skip line one
-                if(i != 0) {
+                if(i >= 0) {
                     // Each line after makes a new Stratagem
                     arr[i] = new Stratagem(next.split(regex));
                 }
