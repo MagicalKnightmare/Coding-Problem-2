@@ -15,21 +15,24 @@ public class Main {
         // Read the CSV and manufacture the objects
         masterList = readMaster(f, masterList);
 
-        // Make and randomize some "player" priority lists for testing
-        int[][] prioLists = randomizePrioLists(LIST_LENGTH);
-        int[] prioList1 = prioLists[0];
-        int[] prioList2 = prioLists[1];
-        int[] prioList3 = prioLists[2];
-        int[] prioList4 = prioLists[3];
+        String programMode = IO.readln("Select mode: Random, ");
 
-        System.out.println(masterList[prioList1[0]]);
-        System.out.println(masterList[prioList1[1]]);
-        System.out.println(masterList[prioList2[0]]);
-        System.out.println(masterList[prioList2[1]]);
-        System.out.println(masterList[prioList3[0]]);
-        System.out.println(masterList[prioList3[1]]);
-        System.out.println(masterList[prioList4[0]]);
-        System.out.println(masterList[prioList4[1]]);
+        switch (programMode) {
+            case "Random" -> {
+                // Make and randomize some "player" priority lists, to use as input data
+                int[][] prioLists = randomizePrioLists(LIST_LENGTH);
+                int[] chosen = new int[16];
+                System.arraycopy(prioLists[0], 0, chosen, 0, 4);
+                System.arraycopy(prioLists[1], 0, chosen, 4, 4);
+                System.arraycopy(prioLists[2], 0, chosen, 8, 4);
+                System.arraycopy(prioLists[3], 0, chosen, 12, 4);
+                printLoadout(masterList, chosen);
+            }
+            case "" -> {
+            }
+            default -> {
+            }
+        }
 
     }
 
@@ -95,6 +98,24 @@ public class Main {
         }
 
         return result;
+    }
+
+    /*
+    Printing tools, I'm assuming only 4 players currently, I'll have to update
+    this if I'm going to add support for solo, duo, trio
+    */
+    private static void printLoadout(Stratagem[] master, int[] chosen) {
+        for (int j = 1; j < 5; j++) {
+            System.out.println("Player " + j + "'s Loadout: ");
+            System.out.println("----------------------------");
+            for (int i = 0; i < 4; i++) {
+                System.out.println(master[chosen[i + ((j - 1) * 4)]]);
+            }
+            System.out.println("");
+        }
+        
+        
+        
     }
 
 }
