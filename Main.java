@@ -43,7 +43,8 @@ public class Main {
                     responseBad = false;
                     int[] chosen = new int[16];
                     // Read in player lists
-
+                    File playerListsFile = new File("realData.csv");
+                    int[][] playerLists = readPlayerLists(playerListsFile);
                     // Run algo
 
                     // Print results
@@ -134,6 +135,35 @@ public class Main {
         
         
         
+    }
+
+    private static int[][] readPlayerLists(File f) {
+        int[][] result = new int[4][LIST_LENGTH];
+        // Read in a line at a time, until EOF, scanner auto-closes
+        try (Scanner scanIn = new Scanner(f)) {
+            int i = -1;
+            // Split the CSV on commas
+            String regex = "[,]";
+            while(scanIn.hasNextLine()) {
+                String next = scanIn.nextLine();
+                // Skip line one
+                if(i >= 0) {
+                    // Each line after has one value for each list in result
+                    // I'm just trusting good input, this isn't production code
+                    String[] temp = (next.split(regex));
+                    result[0][i] = Integer.parseInt(temp[0]);
+                    result[1][i] = Integer.parseInt(temp[1]);
+                    result[2][i] = Integer.parseInt(temp[2]);
+                    result[3][i] = Integer.parseInt(temp[3]);
+                }
+                i++;
+            }
+            return result;
+        // Ideally I never try and hand it an improper file
+        } catch (FileNotFoundException e) {
+            System.out.print("File not found, fix your code. L");
+            return null;
+        }
     }
 
 }
