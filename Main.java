@@ -4,14 +4,15 @@ import java.util.Random;
 import java.util.Scanner;
 public class Main {
     // Length of the lists I'm working with
-    private static final int LIST_LENGTH = 60;
+    private static final int LIST_LENGTH = 91;
     public static void main(String[] args) {
         // Set up a file for input, current test 
-        File f = new File("masterList.txt");
+        File f = new File("masterList.csv");
         
-        String[] masterList = new String[LIST_LENGTH];
+        // Initalize a list to manufacture objects into
+        Stratagem[] masterList = new Stratagem[LIST_LENGTH];
 
-        // Read in the list of all Strategems
+        // Read the CSV and manufacture the objects
         masterList = readMaster(f, masterList);
 
         // Make and randomize some "player" priority lists for testing
@@ -21,23 +22,24 @@ public class Main {
         int[] prioList3 = prioLists[2];
         int[] prioList4 = prioLists[3];
 
-        System.out.println(prioList1[0]);
-        System.out.println(prioList1[1]);
-        
-
-        // I'm going to need command line args, I think
     }
 
     /*
-    The method to read in the master list of Strategems from a fixed file
+    The method to read in the master list of Stratagems from a fixed file
     */
-    private static String[] readMaster(File f, String[] arr) {
+    private static Stratagem[] readMaster(File f, Stratagem[] arr) {
         // Read in a line at a time, until EOF, scanner auto-closes
         try (Scanner scanIn = new Scanner(f)) {
             int i = 0;
+            // Split the CSV on commas
+            String regex = "[,]";
             while(scanIn.hasNextLine()) {
                 String next = scanIn.nextLine();
-                arr[i] = next;
+                // Skip line one
+                if(i != 0) {
+                    // Each line after makes a new Stratagem
+                    arr[i] = new Stratagem(next.split(regex));
+                }
                 i++;
             }
             return arr;
