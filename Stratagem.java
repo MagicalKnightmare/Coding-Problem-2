@@ -7,7 +7,7 @@ public class Stratagem {
     boolean isBackpack;
     boolean isSupportWeapon;
     boolean isMovement;
-    boolean isTeamSupport;
+    boolean isSurvivability;
 
     /*
     Constructor for the Stratagem object, takes a string array I get from
@@ -28,11 +28,11 @@ public class Stratagem {
         this.isBackpack = boolList[3];
         this.isSupportWeapon = boolList[4];
         this.isMovement = boolList[5];
-        this.isTeamSupport = boolList[6];
+        this.isSurvivability = boolList[6];
     }
 
     public void printBools() {
-        System.out.println(isCC + "\n" + isAT + "\n" + isAOE + "\n" + isBackpack + "\n" + isSupportWeapon + "\n" + isMovement + "\n" + isTeamSupport);
+        System.out.println(isCC + "\n" + isAT + "\n" + isAOE + "\n" + isBackpack + "\n" + isSupportWeapon + "\n" + isMovement + "\n" + isSurvivability);
     }
 
     @Override
