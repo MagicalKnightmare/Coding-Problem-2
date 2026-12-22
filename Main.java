@@ -19,7 +19,7 @@ public class Main {
         while(responseBad) {
             // Select between the random data and the real data
             String programMode = IO.readln("Select mode: Random, or Player Submitted:\n");
-            String algorithmSetting = IO.readln("0 for independent loadouts, 1 for dependent:\n");
+            String algorithmSetting = IO.readln("I for independent loadouts, D for dependent:\n");
 
             switch (programMode) {
                 case "Random" -> {
@@ -29,12 +29,7 @@ public class Main {
                     int[] chosen = new int[16];
 
                     // Run algo
-
-                    // Currently just choosing the top choices for each to print
-                    System.arraycopy(prioLists[0], 0, chosen, 0, 4);
-                    System.arraycopy(prioLists[1], 0, chosen, 4, 4);
-                    System.arraycopy(prioLists[2], 0, chosen, 8, 4);
-                    System.arraycopy(prioLists[3], 0, chosen, 12, 4);
+                    loadoutSelect(algorithmSetting, chosen, prioLists);
 
                     // Print results
                     printLoadout(masterList, chosen);
@@ -42,10 +37,13 @@ public class Main {
                 case "Player Submitted" -> {
                     responseBad = false;
                     int[] chosen = new int[16];
+
                     // Read in player lists
                     File playerListsFile = new File("realData.csv");
                     int[][] playerLists = readPlayerLists(playerListsFile);
+
                     // Run algo
+                    loadoutSelect(algorithmSetting, chosen, playerLists);
 
                     // Print results
                     printLoadout(masterList, chosen);
@@ -164,6 +162,24 @@ public class Main {
             System.out.print("File not found, fix your code. L");
             return null;
         }
+    }
+
+    private static int[] loadoutSelect(String setting, int[] out, int[][] prioLists) {
+        switch (setting) {
+            case "I" -> {
+
+            }
+
+            default -> {
+                // Currently just choosing the top choices for each to print
+                System.arraycopy(prioLists[0], 0, out, 0, 4);
+                System.arraycopy(prioLists[1], 0, out, 4, 4);
+                System.arraycopy(prioLists[2], 0, out, 8, 4);
+                System.arraycopy(prioLists[3], 0, out, 12, 4);
+            }
+        }
+
+        return out;
     }
 
 }
