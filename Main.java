@@ -4,7 +4,7 @@ import java.util.Random;
 import java.util.Scanner;
 public class Main {
     // Length of the lists I'm working with
-    private static final int LIST_LENGTH = 92;
+    private static final int LIST_LENGTH = 94;
     public static void main(String[] args) {
         // Set up a file for input, current test 
         File f = new File("masterList.csv");
