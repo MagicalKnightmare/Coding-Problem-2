@@ -23,13 +23,13 @@ public class Main {
 
             switch (programMode) {
                 case "Random" -> {
-                    responseBad = false;
+                    // responseBad = false;
                     // Make and randomize some "player" priority lists, to use as input data
                     int[][] prioLists = randomizePrioLists(LIST_LENGTH);
                     int[] chosen = new int[16];
 
                     // Run algo
-                    loadoutSelect(algorithmSetting, chosen, prioLists);
+                    loadoutSelect(algorithmSetting, chosen, prioLists, masterList);
 
                     // Print results
                     printLoadout(masterList, chosen);
@@ -43,7 +43,7 @@ public class Main {
                     int[][] playerLists = readPlayerLists(playerListsFile);
 
                     // Run algo
-                    loadoutSelect(algorithmSetting, chosen, playerLists);
+                    loadoutSelect(algorithmSetting, chosen, playerLists, masterList);
 
                     // Print results
                     printLoadout(masterList, chosen);
@@ -164,10 +164,54 @@ public class Main {
         }
     }
 
-    private static int[] loadoutSelect(String setting, int[] out, int[][] prioLists) {
+    private static int[] loadoutSelect(String setting, int[] out, int[][] prioLists, Stratagem[] stratList) {
         switch (setting) {
             case "I" -> {
+                // This'll probably be an easier start, individual checks, itarate through all
+                // four lists, picking things to fill the most important categories by bools alone
+                for (int i = 0; i < 4; i++) {
+                    int[] currentPlayer = prioLists[i];
+                    // Find the first instance of a support weapon, and get it's index in currentPlayer
+                    int supportIndex = findSupportWeapon(stratList, currentPlayer);
+                    // Find a backpack, if the support weapon isn't one already
+                    int backpackIndex = -1;
+                    int flex3index = 5; // Shouldn't need a value, but IDE hates me otherwise
+                    if(!stratList[currentPlayer[supportIndex]].isBackpack) {
+                        backpackIndex = findBackpack(stratList, currentPlayer);
+                    } else {
+                        // Else fill in something else useful
+                        flex3index = findBonus(stratList, currentPlayer);
+                    }
 
+                    int flex1index;
+                    int flex2index;
+                    if(stratList[currentPlayer[supportIndex]].isAT) {
+                        flex1index = findAOE(stratList, currentPlayer, -1);
+                        flex2index = findAOE(stratList, currentPlayer, flex1index);
+                    } else {
+                        flex1index = findAT(stratList, currentPlayer, -1);
+                        flex2index = findAT(stratList, currentPlayer, flex1index);
+                    }
+
+                    // Set the values in the output list to each chosen strategem
+                    out[i * 4] = currentPlayer[supportIndex];
+                    if (backpackIndex != -1) {
+                        out[(i * 4) + 1] = currentPlayer[backpackIndex];
+                    } else {
+                        out[(i * 4) + 1] = currentPlayer[flex3index];
+                    }
+                    out[(i * 4) + 2] = currentPlayer[flex1index];
+                    out[(i * 4) + 3] = currentPlayer[flex2index];
+
+                }
+            }
+
+            case "D" -> {
+                // Probably close to the scheduling problem, I need for each
+                // member of the team to get things that cover all categories to some level of
+                // completeness, and then withinn those categories have some things
+                // ranked higher than others, for optimality
+                
             }
 
             default -> {
@@ -180,6 +224,81 @@ public class Main {
         }
 
         return out;
+    }
+
+    // Loop through the provided priority list, and return the first index of a support weapon
+    private static int  findSupportWeapon(Stratagem[] stratList, int[] prioList) {
+        for (int j = 0; j < prioList.length; j++) {
+            if(stratList[prioList[j]].isSupportWeapon) {
+                return j;
+            }
+        }
+        // Should be impossible, but if it happens, pick a default fallback
+        return 20;
+    }
+
+    // Find the first instance of a non-support weapon backpack
+    private static int  findBackpack(Stratagem[] stratList, int[] prioList) {
+        for (int j = 0; j < prioList.length; j++) {
+            // store temp var to lower array acceses
+            Stratagem current = stratList[prioList[j]];
+            if(current.isBackpack && !current.isSupportWeapon) {
+                return j;
+            }
+        }
+        // Should be impossible, but if it happens, pick a default fallback
+        return 58;
+    }
+
+    // Find the first instance of a non-support weapon, non-backpack, and not already picked AT solution
+    private static int  findAT(Stratagem[] stratList, int[] prioList, int ban) {
+        for (int j = 0; j < prioList.length; j++) {
+            Stratagem current = stratList[prioList[j]];
+            if(current.isAT && !current.isSupportWeapon && !current.isBackpack) {
+                // Can't pick the same thing twice
+                if (j != ban) {
+                    return j;
+                }
+            }
+        }
+        // Should be impossible, but if it happens, pick a default fallback
+        if (ban == 0) {
+            return 1;
+        } else {
+            return 0;
+        }
+    }
+
+    // Find the first instance of a non-support weapon, non-backpack, and not already picked AOE solution
+    private static int  findAOE(Stratagem[] stratList, int[] prioList, int ban) {
+        for (int j = 0; j < prioList.length; j++) {
+            Stratagem current = stratList[prioList[j]];
+            if(current.isAOE && !current.isSupportWeapon && !current.isBackpack) {
+                // Can't pick the same thing twice
+                if (j != ban) {
+                    return j;
+                }
+            }
+        }
+        // Should be impossible, but if it happens, pick a default fallback
+        if (ban == 3) {
+            return 4;
+        } else {
+            return 3;
+        }
+    }
+
+    // Find the first instance of a non-support weapon, non-backpack stratagem that's either CC or survivablility
+    private static int  findBonus(Stratagem[] stratList, int[] prioList) {
+        for (int j = 0; j < prioList.length; j++) {
+            Stratagem current = stratList[prioList[j]];
+            if((current.isCC || current.isSurvivability) && !current.isSupportWeapon && !current.isBackpack) {
+                    return j;
+            }
+        }
+        System.out.println("\n\nFAILURE\n");
+        // Should be impossible, but if it happens, pick a default fallback
+        return 5;
     }
 
 }
