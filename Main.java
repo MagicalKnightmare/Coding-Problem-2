@@ -23,7 +23,7 @@ public class Main {
 
             switch (programMode) {
                 case "Random" -> {
-                    // responseBad = false;
+                    responseBad = false;
                     // Make and randomize some "player" priority lists, to use as input data
                     int[][] prioLists = randomizePrioLists(LIST_LENGTH);
                     int[] chosen = new int[16];
@@ -171,26 +171,37 @@ public class Main {
                 // four lists, picking things to fill the most important categories by bools alone
                 for (int i = 0; i < 4; i++) {
                     int[] currentPlayer = prioLists[i];
+                    
                     // Find the first instance of a support weapon, and get it's index in currentPlayer
                     int supportIndex = findSupportWeapon(stratList, currentPlayer);
+                    
                     // Find a backpack, if the support weapon isn't one already
                     int backpackIndex = -1;
-                    int flex3index = 5; // Shouldn't need a value, but IDE hates me otherwise
+                    int bonusIndex;
+                    // Gotta keep it to one vechicle only
+                    boolean vechiclePresent = false;
                     if(!stratList[currentPlayer[supportIndex]].isBackpack) {
                         backpackIndex = findBackpack(stratList, currentPlayer);
+                        bonusIndex = 5; // I'm cheating if statements out of my code
                     } else {
                         // Else fill in something else useful
-                        flex3index = findBonus(stratList, currentPlayer);
+                        bonusIndex = findBonus(stratList, currentPlayer);
+                        vechiclePresent = stratList[currentPlayer[bonusIndex]].isVechicle;
                     }
 
+                    // Fill their last two slots with something (hopefully) complementary to previous choices
                     int flex1index;
                     int flex2index;
                     if(stratList[currentPlayer[supportIndex]].isAT) {
-                        flex1index = findAOE(stratList, currentPlayer, -1);
-                        flex2index = findAOE(stratList, currentPlayer, flex1index);
+                        // Find the first flex slot, then update if I've placed a vechicle, then fill the second
+                        flex1index = findFlex(false, stratList, currentPlayer, bonusIndex, -1, vechiclePresent);
+                        vechiclePresent = stratList[currentPlayer[bonusIndex]].isVechicle || stratList[currentPlayer[flex1index]].isVechicle;
+                        flex2index = findFlex(false, stratList, currentPlayer, flex1index, bonusIndex, vechiclePresent);
                     } else {
-                        flex1index = findAT(stratList, currentPlayer, -1);
-                        flex2index = findAT(stratList, currentPlayer, flex1index);
+                        // Same as above, just now I'm looking for AT becuase the support weapon isn't AT
+                        flex1index = findFlex(true, stratList, currentPlayer, bonusIndex, -1, vechiclePresent);
+                        vechiclePresent = stratList[currentPlayer[bonusIndex]].isVechicle || stratList[currentPlayer[flex1index]].isVechicle;
+                        flex2index = findFlex(true, stratList, currentPlayer, flex1index, bonusIndex, vechiclePresent);
                     }
 
                     // Set the values in the output list to each chosen strategem
@@ -198,7 +209,7 @@ public class Main {
                     if (backpackIndex != -1) {
                         out[(i * 4) + 1] = currentPlayer[backpackIndex];
                     } else {
-                        out[(i * 4) + 1] = currentPlayer[flex3index];
+                        out[(i * 4) + 1] = currentPlayer[bonusIndex];
                     }
                     out[(i * 4) + 2] = currentPlayer[flex1index];
                     out[(i * 4) + 3] = currentPlayer[flex2index];
@@ -250,41 +261,52 @@ public class Main {
         return 58;
     }
 
-    // Find the first instance of a non-support weapon, non-backpack, and not already picked AT solution
-    private static int  findAT(Stratagem[] stratList, int[] prioList, int ban) {
-        for (int j = 0; j < prioList.length; j++) {
-            Stratagem current = stratList[prioList[j]];
-            if(current.isAT && !current.isSupportWeapon && !current.isBackpack) {
-                // Can't pick the same thing twice
-                if (j != ban) {
-                    return j;
+    // Find the first instance of a non-support weapon, non-backpack, and not already picked AOE or AT solution
+    // *NEW* also checks to not put two vechicles in a loadout
+    private static int  findFlex(boolean isForAT, Stratagem[] stratList, int[] prioList, int ban1, int ban2, boolean vechicleDisallowed) {
+        // First, am I finding an AT or AOE stratagem
+        if (isForAT) {
+            // Find an AT strategem
+            for (int j = 0; j < prioList.length; j++) {
+                Stratagem current = stratList[prioList[j]];
+                // Vechicles are mutually exclusive
+                if (vechicleDisallowed && current.isVechicle) {
+                    continue;
+                }
+                if (current.isAT && !current.isSupportWeapon && !current.isBackpack) {
+                    // Can't pick the same thing twice
+                    if (j != ban1 && j != ban2) {
+                        return j;
+                    }
                 }
             }
-        }
-        // Should be impossible, but if it happens, pick a default fallback
-        if (ban == 0) {
-            return 1;
+            // Should be impossible, but if it can't find one, pick a default fallback
+            if (ban1 == 0 || ban2 == 0) {
+                return 1;
+            } else {
+                return 0;
+            }
         } else {
-            return 0;
-        }
-    }
-
-    // Find the first instance of a non-support weapon, non-backpack, and not already picked AOE solution
-    private static int  findAOE(Stratagem[] stratList, int[] prioList, int ban) {
-        for (int j = 0; j < prioList.length; j++) {
-            Stratagem current = stratList[prioList[j]];
-            if(current.isAOE && !current.isSupportWeapon && !current.isBackpack) {
-                // Can't pick the same thing twice
-                if (j != ban) {
-                    return j;
+            // Find AOE
+            for (int j = 0; j < prioList.length; j++) {
+                Stratagem current = stratList[prioList[j]];
+                // Vechicles are mutually exclusive
+                if (vechicleDisallowed && current.isVechicle) {
+                    continue;
+                }
+                if(current.isAOE && !current.isSupportWeapon && !current.isBackpack) {
+                    // Can't pick the same thing twice
+                    if (j != ban1 && j != ban2) {
+                        return j;
+                    }
                 }
             }
-        }
-        // Should be impossible, but if it happens, pick a default fallback
-        if (ban == 3) {
-            return 4;
-        } else {
-            return 3;
+            // Should be impossible, but if it doesn't find something, pick a default fallback
+            if (ban1 == 3 || ban2 == 3) {
+                return 4;
+            } else {
+                return 3;
+            }
         }
     }
 
