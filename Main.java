@@ -296,7 +296,6 @@ public class Main {
                     return j;
             }
         }
-        System.out.println("\n\nFAILURE\n");
         // Should be impossible, but if it happens, pick a default fallback
         return 5;
     }
